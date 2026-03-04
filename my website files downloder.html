@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Download - Working</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #1a73e8;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .download-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #1a73e8;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1557b0;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+        
+        .file-info {
+            background: #e8f0fe;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            word-break: break-all;
+        }
+        
+        .steps {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .steps ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .steps li {
+            margin: 10px 0;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>📁 File Download Center</h1>
+            
+            <div class="file-info">
+                <strong>File ID:</strong> 17mvqbaJCwhO4nB8_gHLZ8vzTDGNeqqRT<br>
+                <strong>Status:</strong> <span style="color: #28a745;">Available</span>
+            </div>
+            
+            <div class="warning">
+                <strong>⚠️ Important:</strong> Google Drive requires verification for large files. 
+                Follow the steps below if you see an error.
+            </div>
+            
+            <div class="download-options">
+                <!-- Method 1: Direct Download -->
+                <button onclick="directDownload()" class="btn btn-primary">
+                    ⬇️ METHOD 1: Direct Download
+                </button>
+                
+                <!-- Method 2: Alternative Link -->
+                <button onclick="alternativeDownload()" class="btn btn-success">
+                    🔄 METHOD 2: Alternative Download
+                </button>
+                
+                <!-- Method 3: Open in Drive -->
+                <button onclick="openInDrive()" class="btn btn-warning">
+                    🌐 METHOD 3: Open in Google Drive
+                </button>
+            </div>
+            
+            <div class="steps">
+                <h3>📋 If you see "Can't download file" error:</h3>
+                <ol>
+                    <li><strong>Click "METHOD 3"</strong> to open file in Google Drive</li>
+                    <li><strong>Sign in</strong> to your Google account (if not signed in)</li>
+                    <li>Click the <strong>Download icon</strong> (↓) in Google Drive</li>
+                    <li>If it says "Virus scan warning", click <strong>"Download anyway"</strong></li>
+                </ol>
+                
+                <h3 style="margin-top: 20px;">🔧 Alternative Solutions:</h3>
+                <ol>
+                    <li>Right-click on download button and select "Save link as..."</li>
+                    <li>Try in Chrome browser (best compatibility)</li>
+                    <li>Disable ad blocker temporarily</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const fileId = "17mvqbaJCwhO4nB8_gHLZ8vzTDGNeqqRT";
+        
+        function directDownload() {
+            // Method 1: Standard download
+            window.open(`https://drive.google.com/uc?export=download&id=${fileId}`, '_blank');
+            
+            // Show instructions
+            setTimeout(() => {
+                alert('⚠️ If download fails:\n1. Click "Download anyway" if virus warning appears\n2. Or try Method 2');
+            }, 1000);
+        }
+        
+        function alternativeDownload() {
+            // Method 2: With confirm parameter (bypasses some restrictions)
+            window.open(`https://drive.google.com/uc?export=download&id=${fileId}&confirm=t`, '_blank');
+        }
+        
+        function openInDrive() {
+            // Method 3: Open in Google Drive interface
+            window.open(`https://drive.google.com/file/d/${fileId}/view`, '_blank');
+            
+            // Show instructions after opening
+            setTimeout(() => {
+                alert('📌 In Google Drive:\n1. Click the download icon (↓) at top right\n2. Or press Ctrl+S (Windows) / Cmd+S (Mac)');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
